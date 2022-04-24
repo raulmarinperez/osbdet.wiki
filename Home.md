@@ -1,6 +1,6 @@
 Welcome to the OSBDET wiki!
 
-The course environment is mainly used via Jupyter which is started at boot time. In order to prevent conflicts with another Jupyter deployment running locally, the Jupyter deployment in OSBDET is bound to the URL [http://localhost:28888](http://localhost:28888).
+The course environment is mainly used via Jupyter which is started at boot time. In order to prevent any conflict with another potential Jupyter deployment running locally, the Jupyter deployment in OSBDET is bound to the URL [http://localhost:28888](http://localhost:28888).
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974060-a2c7a25a-1e56-4843-81e5-cef4832825b9.png">
 
