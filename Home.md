@@ -56,3 +56,12 @@ Once you're done with Kafka, you should stop the service to release resources wi
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164975208-e7042b0d-397d-4a58-a609-b157af22d329.png">
 
+# Using Apache NiFi
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164975299-c00f7a20-7cbd-4035-a5b0-d8224498e240.png">
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164975321-9009ad56-521c-4d09-9233-db8507e9e0a4.png">
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164975348-91e65120-43aa-4fc7-afbe-a72a286db461.png">
+
+
