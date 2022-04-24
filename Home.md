@@ -151,3 +151,19 @@ Superset's Web UI is available in the following URL [http://localhost:28880/](ht
 Once you're done with Superset, you should stop the service to release resources with the command `sudo service superset stop`:
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985715-a4945f03-2d50-4c03-b843-c5be080fd6da.png">
+
+# Using the Truck Fleet Simulator
+The Truck Fleet Simulator is an IoT data generator used to take the first steps with stream processing. There is a `systemd service` available which, by the way, it's not started at boot time. The command `sudo service truckfleet-sim start` starts the service and you should double check that the service is up and running by issuing the command `sudo service truckfleet-sim status`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985950-097a8ca6-3562-4b06-9330-1f3ce29801fc.png">
+
+Press key `q` to leave the status message displayed above.
+
+You can check that simulator is actually producing data by running the command `tail /opt/truckfleet-sim/truck-sensor-data/all-streams.txt`; if you see some output, congratulations! your simulator is working properly:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164986073-0688b106-c08a-4a08-ad68-daf3d9250913.png">
+
+Once you're done with the simulator, you should stop the service to release resources with the command `sudo service truckfleet-sim stop`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164986114-fd45116e-67b7-4953-9e17-8665e5ea4433.png">
+
