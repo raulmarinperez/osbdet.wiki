@@ -1,0 +1,31 @@
+Welcome to the OSBDET wiki!
+
+The course environment is mainly used via Jupyter which is started at boot time. In order to prevent conflicts with another Jupyter deployment running locally, the Jupyter deployment in OSBDET is bound to the URL [http://localhost:28888](http://localhost:28888).
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974060-a2c7a25a-1e56-4843-81e5-cef4832825b9.png">
+
+The Jupyter service is started by the `osbdet` local user, whose password is `osbdet123$`. By the way, the `osbdet123$` password is constantly used for every user and service so, if you're asked for a password, it's very likely that the password you have to type in is this one.
+
+The `osbdet` user is a `sudoer`, which means that can elevate its privileges by using sudo. That'll be the way you have to start some of the services as you'll see below. In order to do so, you'll need to **open a Terminal inside Jupyter** by click the `New -> Terminal` menu option:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974287-6538e105-9760-4ee7-8906-74c944f9cb10.png">
+
+# Using Hadoop
+OSBDET includes a vanilla Hadoop deployment to see the processing and storage capabilities of the framework. It's only used to run some `small MapReduce jobs` to understand how the framework works, and to play around with the storage layer, `HDFS`, from the others frameworks available in the course environment (ex. Nifi, Spark).
+
+Start Hadoop by running the `hadoop-start.sh` script in the terminal window:
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974523-1f6ab4b5-43ec-4699-a3a4-584881a26e77.png">
+
+The following URLs are handy to access some of the UIs:
+
+* **HDFS Web UI ([http://localhost:50070/explorer.html](http://localhost:50070/explorer.html)) -** Web user interface to explore HDFS, the distributed filesystem in Hadoop.
+
+   <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974567-7b39cd59-bfa2-4c8f-8183-bcc1cd21f392.png">
+
+* **YARN Web UI ([http://localhost:8088/cluster](http://localhost:8088/cluster)) -** Web user interface to explore YARN, the component handling the hardware resources to run the jobs.
+   
+   <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974655-d2ec63b7-dbe3-4777-b44c-5b0f8c67e3bb.png">
+
+Once you're done with Hadoop and, in order to release some resources and make your computer faster, you should stop it by using the `hadoop-stop.sh` script:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974761-5ca8ffaf-237d-4274-904b-dc2ae9f09ea6.png">
