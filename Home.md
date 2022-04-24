@@ -6,7 +6,7 @@ The course environment is mainly used via Jupyter which is started at boot time.
 
 The Jupyter service is started by the `osbdet` local user, whose password is `osbdet123$`. By the way, the `osbdet123$` password is constantly used for every user and service so, if you're asked for a password, it's very likely that the password you have to type in is this one.
 
-The `osbdet` user is a `sudoer`, which means that can elevate its privileges by using sudo. That'll be the way you have to start some of the services as you'll see below. In order to do so, you'll need to **open a Terminal inside Jupyter** by click the `New -> Terminal` menu option:
+The `osbdet` user is a `sudoer`, which means it can elevate its privileges by using sudo. That'll be the way you have to start some of the services as you'll see below. In order to do so, you'll need to **open a Terminal inside Jupyter** by clicking the `New -> Terminal` menu option:
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974287-6538e105-9760-4ee7-8906-74c944f9cb10.png">
 
