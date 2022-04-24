@@ -66,4 +66,20 @@ The Web UI is accessible through the URL [http://localhost:28080/nifi/](http://l
 Once you're done with NiFi, don't forget stopping it with the command `nifi.sh stop`:
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164975348-91e65120-43aa-4fc7-afbe-a72a286db461.png">
 
+# Using Apache Spark
+Apache Spark is the main framework for our Big Data courses; being an unified processing framework help us teach the different processing paradigms: batch processing, stream processing, graph processing and machine learning at scale.
 
+Jupyter and PySpark are already configured to leverage Apache Spark without having to do anything special, although your PySpark scripts should start with the following lines in order to find the right libraries before the execution:
+
+```
+import findspark
+findspark.init()
+
+from pyspark.context import SparkContext
+from pyspark.sql.session import SparkSession
+
+
+sc = SparkContext.getOrCreate()
+spark = SparkSession(sc)
+...
+```
