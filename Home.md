@@ -29,3 +29,17 @@ The following URLs are handy to access some of the UIs:
 Once you're done with Hadoop and, in order to release some resources and make your computer faster, you should stop it by using the `hadoop-stop.sh` script:
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974761-5ca8ffaf-237d-4274-904b-dc2ae9f09ea6.png">
+
+# Using MinIO
+MinIO is the on-premise object store added to the course environment. There is a `systemd service` that will be used to control its lifecycle.
+
+The service is stopped at boot time and it has to be started manually whenever is needed. In order to do so, you need to start the service with administrator privileges by issuing the command `sudo service minio start`. It's good practice to double check that the service is up and running before moving on by running the command `sudo service minio status`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974933-ad8e7740-97da-4ef2-bc48-7e7f2db89e41.png">
+
+Press key `q` to leave the status message displayed above.
+
+Once you're done with MinIO, it's highly suggested that you stop the service with the command `sudo service minio stop`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974978-b67fd99d-c355-4694-9991-ef88d93b85db.png">
+
