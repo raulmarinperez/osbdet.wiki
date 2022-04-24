@@ -102,7 +102,6 @@ Once you're done with Airflow, you should stop the service to release resources 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984388-51fda5d9-6f85-4045-8e9b-bbdc81b96f3b.png">
 
 # Using MariaDB
-
 MariaDB is the RDBMS available in the course environment and, as you might guess at this point, it's not started automatically at boot time. There is a `systemd service` available to start it up and shut it down when needed.
 
 MariaDB is started by executing the command `sudo service mariadb start`; double check that is up and running by issuing the command `sudo service mariadb status`:
@@ -115,8 +114,23 @@ In my classes we use the available command line interface most of the time; ther
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984763-208fdad0-62bb-4683-870a-b07c18d3ceb4.png">
 
-Note: nothing will show up while you're typing your password, that's expected (security mechanism).
+_Note: nothing will show up while you're typing your password, that's expected (security mechanism)._
 
 Once you're done with MariaDB, you should stop the service to release resources with the command `sudo service mariadb stop`:
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984835-fec7a768-2682-42de-8c50-1b887177ccd6.png">
+
+# Using MongoDB
+MongoDB is the NoSQL database also used in our courses and, as with most of the services included, it's not started automatically at boot time. To start it up you have to use the `sudo service mongodb start`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985309-eb10e9f7-adf2-40b3-bf3c-5f83e4a3ab0b.png">
+
+Press key `q` to leave the status message displayed above.
+
+The `mongosh` command is available to use the MongoDB instance and no user nor password is needed:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985402-5c656203-34fc-48eb-afad-6dea23bf768f.png">
+
+Once you're done with MongoDB, you should stop the service to release resources with the command `sudo service mongodb stop`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985421-4d430999-d4c0-4d00-803f-8bc88cee61d7.png">
