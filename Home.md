@@ -14,6 +14,7 @@ The `osbdet` user is a `sudoer`, which means that can elevate its privileges by 
 OSBDET includes a vanilla Hadoop deployment to see the processing and storage capabilities of the framework. It's only used to run some `small MapReduce jobs` to understand how the framework works, and to play around with the storage layer, `HDFS`, from the others frameworks available in the course environment (ex. Nifi, Spark).
 
 Start Hadoop by running the `hadoop-start.sh` script in the terminal window:
+
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974523-1f6ab4b5-43ec-4699-a3a4-584881a26e77.png">
 
 The following URLs are handy to access some of the UIs:
@@ -40,6 +41,7 @@ The service is stopped at boot time and it has to be started manually whenever i
 Press key `q` to leave the status message displayed above.
 
 MinIO's Web UI is available at the URL [http://localhost:9001](http://localhost:9001):
+
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164987616-02797c4c-d6b2-42da-87ca-0561b12613f1.png">
 
 Once you're done with MinIO, it's highly suggested that you stop the service with the command `sudo service minio stop`:
@@ -61,12 +63,15 @@ Once you're done with Kafka, you should stop the service to release resources wi
 
 # Using Apache NiFi
 Our course environment uses Apache NiFi for Data Ingestion, which can be started with the command `nifi.sh start` from the terminal window:
+
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164975299-c00f7a20-7cbd-4035-a5b0-d8224498e240.png">
 
 The Web UI is accessible through the URL [http://localhost:28080/nifi/](http://localhost:28080/nifi/):
+
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164975321-9009ad56-521c-4d09-9233-db8507e9e0a4.png">
 
 Once you're done with NiFi, don't forget stopping it with the command `nifi.sh stop`:
+
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164975348-91e65120-43aa-4fc7-afbe-a72a286db461.png">
 
 # Using Apache Spark
