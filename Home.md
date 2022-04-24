@@ -43,3 +43,16 @@ Once you're done with MinIO, it's highly suggested that you stop the service wit
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974978-b67fd99d-c355-4694-9991-ef88d93b85db.png">
 
+# Using Apache Kafka
+Apache Kafka is the streaming storage framework used in our courses. As in other frameworks in the course environment, there is a `systemd service` hiding the complexity of starting and stopping the different components in Kafka.
+
+The service is stopped at boot time and it has to be started manually when you need it. The command `sudo service kafka start` will run the Kafka components with the right privileges. As with other services, double check that the service is up and running by issuing the command `sudo service kafka status`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164975165-d2450567-f640-479d-afc0-d0ec25ad63ae.png">
+
+Press key `q` to leave the status message displayed above.
+
+Once you're done with Kafka, you should stop the service to release resources with the command `sudo service kafka stop`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164975208-e7042b0d-397d-4a58-a609-b157af22d329.png">
+
