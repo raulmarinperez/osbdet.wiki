@@ -83,3 +83,20 @@ sc = SparkContext.getOrCreate()
 spark = SparkSession(sc)
 ...
 ```
+
+# Using Apache Airflow
+This is one of the new technologies added to the course environment, and it's used to show the way the execution of multiple technologies can be properly orchestrated to implement use cases that, eventually, could complement each other.
+
+Airflow is not started at boot time and has to be started via an existing 'systemd service' called airflow. The command `sudo service airflow start` starts the service and, as it happens with the other services already introduced, it's a good practice to double check that the service is up and running with the command `sudo service airflow status`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984292-4101e009-cefb-4213-b694-c08681284dc5.png">
+
+Press key `q` to leave the status message displayed above.
+
+Airflow's Web UI is accessible via the URL [http://localhost:8080/home](http://localhost:8080/home):
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984361-a647dab6-b45b-4170-b6d8-50e0ff24b4ef.png">
+
+Once you're done with Airflow, you should stop the service to release resources with the command `sudo service airflow stop`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984388-51fda5d9-6f85-4045-8e9b-bbdc81b96f3b.png">
