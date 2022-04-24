@@ -100,3 +100,23 @@ Airflow's Web UI is accessible via the URL [http://localhost:8080/home](http://l
 Once you're done with Airflow, you should stop the service to release resources with the command `sudo service airflow stop`:
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984388-51fda5d9-6f85-4045-8e9b-bbdc81b96f3b.png">
+
+# Using MariaDB
+
+MariaDB is the RDBMS available in the course environment and, as you might guess at this point, it's not started automatically at boot time. There is a `systemd service` available to start it up and shut it down when needed.
+
+MariaDB is started by executing the command `sudo service mariadb start`; double check that is up and running by issuing the command `sudo service mariadb status`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984637-db65b9f5-e241-47dc-8a3b-6d351e945c41.png">
+
+Press key `q` to leave the status message displayed above.
+
+In my classes we use the available command line interface most of the time; there is an `osbdet` user with password `osbdet123$` who has access to MariaDB by executing the command `mariadb -u osbdet -p` and providing the password when asked:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984763-208fdad0-62bb-4683-870a-b07c18d3ceb4.png">
+
+Note: nothing will show up while you're typing your password, that's expected (security mechanism).
+
+Once you're done with MariaDB, you should stop the service to release resources with the command `sudo service mariadb stop`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984835-fec7a768-2682-42de-8c50-1b887177ccd6.png">
