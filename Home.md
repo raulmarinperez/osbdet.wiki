@@ -121,16 +121,33 @@ Once you're done with MariaDB, you should stop the service to release resources 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164984835-fec7a768-2682-42de-8c50-1b887177ccd6.png">
 
 # Using MongoDB
-MongoDB is the NoSQL database also used in our courses and, as with most of the services included, it's not started automatically at boot time. To start it up you have to use the `sudo service mongodb start`:
+MongoDB is the NoSQL database used in our courses and, as with most of the services included, it's not started automatically at boot time. To start it up you have to use the `sudo service mongodb start`:
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985309-eb10e9f7-adf2-40b3-bf3c-5f83e4a3ab0b.png">
 
 Press key `q` to leave the status message displayed above.
 
-The `mongosh` command is available to use the MongoDB instance and no user nor password is needed:
+The `mongosh` command is available to use the MongoDB instance; no user nor password is needed:
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985402-5c656203-34fc-48eb-afad-6dea23bf768f.png">
 
 Once you're done with MongoDB, you should stop the service to release resources with the command `sudo service mongodb stop`:
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985421-4d430999-d4c0-4d00-803f-8bc88cee61d7.png">
+
+# Using Apache Superset
+Data visualization is one of the most important things in a project as it helps analyze data and insights easily. Apache Superset is an open source Business Intelligence tool that can be connected to MariaDB and display data stored in one of the databases.
+
+The `systemd service` is not started at boot time, and you need to execute the command `sudo service superset start` to start it up. Remember to run the command `sudo service superset status` to be sure that the service is up and running:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985611-066d7031-6567-45ab-974c-5f79afc446a4.png">
+
+Press key `q` to leave the status message displayed above.
+
+Superset's Web UI is available in the following URL [http://localhost:28880/](http://localhost:28880/):
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985652-ef9d19ad-324e-47a1-836b-b80009402519.png">
+
+Once you're done with Superset, you should stop the service to release resources with the command `sudo service superset stop`:
+
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164985715-a4945f03-2d50-4c03-b843-c5be080fd6da.png">
