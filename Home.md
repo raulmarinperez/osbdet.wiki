@@ -39,6 +39,9 @@ The service is stopped at boot time and it has to be started manually whenever i
 
 Press key `q` to leave the status message displayed above.
 
+MinIO's Web UI is available at the URL [http://localhost:9001](http://localhost:9001):
+<img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164987616-02797c4c-d6b2-42da-87ca-0561b12613f1.png">
+
 Once you're done with MinIO, it's highly suggested that you stop the service with the command `sudo service minio stop`:
 
 <img width="995" alt="image" src="https://user-images.githubusercontent.com/15977445/164974978-b67fd99d-c355-4694-9991-ef88d93b85db.png">
