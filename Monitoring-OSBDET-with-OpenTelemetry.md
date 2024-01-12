@@ -62,9 +62,24 @@ It's highly suggested to:
 
 As you might realize by the configuration file name, OpenTelemetry Collector Contrib has been included and all the related configuration can be found at [https://github.com/open-telemetry/opentelemetry-collector-contrib/](https://github.com/open-telemetry/opentelemetry-collector-contrib/).
 
+## Extensions
+
+Some of the configuration components (ex. receivers, exporters) depend on extensions to work properly. These extensions are configured within the root section `extensions`:
+
+```
+extensions:
+  ...
+```
+
+### Basic Authenticator
+
+The [Basic Authenticator](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/basicauthextension) extension is used to authenticate clients and servers using Basic Authentication. This extension is required by many back-ends we can send telemetry data to, Grafana Cloud among others. You can be as much granular as you need by adding multiple *Basic Authenticator* extensions.
+
+Grafana Cloud authentication happens via `client_auth.username` and `client_auth.password`, where `username` is actually the `client identifier` of the corresponding back-end (ex. metrics, logs, ...) and `password` is a valid [Grafana Cloud Policy token](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/#tokens).
+
 ## Receiving telemetry data
 
-The reception of telemetry data is configured under the `receivers` root section:
+The reception of telemetry data is configured under the root section `receivers`:
 
 ```
 receivers:
@@ -93,5 +108,4 @@ receivers:
 ### Grafana Cloud
 
 **Important:** Before you can export telemetry data to Grafana Cloud, you need to create a [Grafana Cloud Access Policy](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/) with the right scope (ex. type of telemetry to ingest, type of access, ...) and then a [token](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/#tokens) to use inside the configuration file.
-
 
