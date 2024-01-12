@@ -4,7 +4,7 @@ OSBDET v24r1+ adds the [OpenTelemetry Collector](https://opentelemetry.io/docs/c
 
 This page shows how to enable the `systemd` service in a vanilla OSBDET installation additionally to different configurations to monitor OSBDET from different perspectives.
 
-## Enabling the systemd service
+# Enabling OTEL collector's systemd service
 
 OpenTelemetry Collector's systemd service is called `otelcol-contrib` and, by default, it's disabled:
 
@@ -51,7 +51,7 @@ Jan 12 14:49:33 osbdet otelcol-contrib[9194]: 2024-01-12T14:49:33.575+0100      
 Jan 12 14:49:33 osbdet systemd[1]: otelcol-contrib.service: Deactivated successfully.
 ```
 
-## OpenTelemetry Collector configuration file
+# OpenTelemetry Collector configuration file
 
 The default and main configuration file is located at `/etc/otelcol-contrib/config.yaml`. In the next sections, you'll find different configurations that you might want to consider for you own OSBDET deployment.
 
@@ -59,3 +59,11 @@ It's highly suggested to:
 
 1. Back the file up to easily revert changes if needed
 1. Stop the systemd service before introducing changes to the configuration file
+
+As you might realize by the configuration file name, OpenTelemetry Collector Contrib has been included and all the related configuration can be found at [https://github.com/open-telemetry/opentelemetry-collector-contrib/](https://github.com/open-telemetry/opentelemetry-collector-contrib/).
+
+## Receiving telemetry data
+
+### Host Metrics
+
+TBD 
