@@ -1,1 +1,61 @@
-TBD
+# Introduction
+
+OSBDET v24r1+ adds the [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) as part of the out of the box content, although it's not configured nor enabled.
+
+This page shows how to enable the `systemd` service in a vanilla OSBDET installation additionally to different configurations to monitor OSBDET from different perspectives.
+
+## Enabling the systemd service
+
+OpenTelemetry Collector's systemd service is called `otelcol-contrib` and, by default, it's disabled:
+
+```
+osbdet@osbdet:~$ sudo service otelcol-contrib status
+○ otelcol-contrib.service - OpenTelemetry Collector Contrib
+     Loaded: loaded (/lib/systemd/system/otelcol-contrib.service; disabled; preset: enabled)
+     Active: inactive (dead)
+```
+
+Enabling the service is as easy as running the `sudo systemctl enable otelcol-contrib.service` command:
+
+```
+osbdet@osbdet:~$ sudo systemctl enable otelcol-contrib.service
+Created symlink /etc/systemd/system/multi-user.target.wants/otelcol-contrib.service → /lib/systemd/system/otelcol-contrib.service.
+osbdet@osbdet:~$ sudo service otelcol-contrib status
+○ otelcol-contrib.service - OpenTelemetry Collector Contrib
+     Loaded: loaded (/lib/systemd/system/otelcol-contrib.service; enabled; preset: enabled)
+     Active: inactive (dead)
+```
+
+Next time you start OSBDET, the OpenTelemetry Collector will start up automatically. You can always start it up manually by running the following command:
+
+```
+osbdet@osbdet:~$ sudo service otelcol-contrib start
+osbdet@osbdet:~$ sudo service otelcol-contrib status
+○ otelcol-contrib.service - OpenTelemetry Collector Contrib
+     Loaded: loaded (/lib/systemd/system/otelcol-contrib.service; enabled; preset: enabled)
+     Active: inactive (dead) since Fri 2024-01-12 14:49:33 CET; 3s ago
+   Duration: 392ms
+    Process: 9194 ExecStart=/usr/bin/otelcol-contrib $OTELCOL_OPTIONS (code=exited, status=0/SUCCESS)
+   Main PID: 9194 (code=exited, status=0/SUCCESS)
+        CPU: 128ms
+
+Jan 12 14:49:33 osbdet otelcol-contrib[9194]: main.main
+Jan 12 14:49:33 osbdet otelcol-contrib[9194]:         github.com/open-telemetry/opentelemetry-collector-releases/contrib/main.go:20
+Jan 12 14:49:33 osbdet otelcol-contrib[9194]: runtime.main
+Jan 12 14:49:33 osbdet otelcol-contrib[9194]:         runtime/proc.go:267
+Jan 12 14:49:33 osbdet otelcol-contrib[9194]: 2024-01-12T14:49:33.573+0100        info        service@v0.91.0/service.go:185        Starting shutdown...
+Jan 12 14:49:33 osbdet otelcol-contrib[9194]: 2024-01-12T14:49:33.573+0100        info        healthcheck/handler.go:132        Health Check state change  >
+Jan 12 14:49:33 osbdet otelcol-contrib[9194]: 2024-01-12T14:49:33.575+0100        info        extensions/extensions.go:59        Stopping extensions...
+Jan 12 14:49:33 osbdet otelcol-contrib[9194]: 2024-01-12T14:49:33.575+0100        info        zpagesextension@v0.91.0/zpagesextension.go:98        Unregist>
+Jan 12 14:49:33 osbdet otelcol-contrib[9194]: 2024-01-12T14:49:33.575+0100        info        service@v0.91.0/service.go:199        Shutdown complete.
+Jan 12 14:49:33 osbdet systemd[1]: otelcol-contrib.service: Deactivated successfully.
+```
+
+## OpenTelemetry Collector configuration file
+
+The default and main configuration file is located at `/etc/otelcol-contrib/config.yaml`. In the next sections, you'll find different configurations that you might want to consider for you own OSBDET deployment.
+
+It's highly suggested to:
+
+1. Back the file up to easily revert changes if needed
+1. Stop the systemd service before introducing changes to the configuration file
