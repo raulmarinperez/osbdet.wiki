@@ -64,6 +64,34 @@ As you might realize by the configuration file name, OpenTelemetry Collector Con
 
 ## Receiving telemetry data
 
+The reception of telemetry data is configured under the `receivers` root section:
+
+```
+receivers:
+  ...
+```
+
 ### Host Metrics
 
-TBD 
+*The [Host Metrics receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/hostmetricsreceiver) generates metrics about the host system scraped from various sources. This is intended to be used when the collector is deployed as an agent.*
+
+The following configuration will generates cpu, memory, disk and filesystem usage telemetry data every minute (which will be more than enough most of the time):
+
+```
+receivers:
+  hostmetrics:
+    collection_interval: 1m
+    scrapers:
+      cpu:
+      memory:
+      disk:
+      filesystem:
+```
+
+## Exporting telemetry data
+
+### Grafana Cloud
+
+**Important:** Before you can export telemetry data to Grafana Cloud, you need to create a [Grafana Cloud Access Policy](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/) with the right scope (ex. type of telemetry to ingest, type of access, ...) and then a [token](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/#tokens) to use inside the configuration file.
+
+
