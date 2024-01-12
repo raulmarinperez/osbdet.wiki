@@ -75,7 +75,17 @@ extensions:
 
 The [Basic Authenticator](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/basicauthextension) extension is used to authenticate clients and servers using Basic Authentication. This extension is required by many back-ends we can send telemetry data to, Grafana Cloud among others. You can be as much granular as you need by adding multiple *Basic Authenticator* extensions.
 
-Grafana Cloud authentication happens via `client_auth.username` and `client_auth.password`, where `username` is actually the `client identifier` of the corresponding back-end (ex. metrics, logs, ...) and `password` is a valid [Grafana Cloud Policy token](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/#tokens).
+Grafana Cloud authentication happens via `client_auth.username` and `client_auth.password`, where `username` is actually the `client identifier` of the corresponding backend (ex. metrics, logs, ...) and `password` is a valid [Grafana Cloud Policy token](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/#tokens):
+
+```
+extensions:
+  basicauth/metrics:
+    client_auth:
+      username: "<METRICS_USER_ID>"
+      password: "<GRAFANA_CLOUD_POLICY_TOKEN>"
+```
+
+*Note:* If you happened to have logging backend with a different token, you should add another extension called `basicauth/logs` (as an example) with the corresponding configuration.
 
 ## Receiving telemetry data
 
@@ -101,6 +111,46 @@ receivers:
       memory:
       disk:
       filesystem:
+```
+## Processing telemetry data
+
+The collector is able to process telemetry data coming from receivers before is sent to exporters. Processors are configured under the root section `processors`:
+
+```
+processors:
+  ...
+```
+
+Within the context of OSBDET, there are processor that come in handy and are described in the following subsections.
+
+### Batch Processor
+
+The [batch processor](https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/batchprocessor/README.md) accepts spans, metrics or logs and places them into batches compressing the data and reducing the number of outgoing connections required to transmit the data. We'll use the default configuration:
+
+processors:
+  batch:
+
+### Resource Detection Processor
+
+The [resource detection processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/resourcedetectionprocessor) can be used to detect resource information from the host and append or override the resource value in telemetry data with this information. We'll use it add an OSBDET instance identifier via [Environment Variables](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/resourcedetectionprocessor#environment-variable).
+
+The best place to add the `OTEL_RESOURCE_ATTRIBUTES` environment variable is the `/etc/otelcol-contrib/otelcol-contrib.conf` file. This configuration file is loaded by the service at start up time. Environment variables added into the file will be considered by the collector:
+
+```
+...
+OTEL_RESOURCE_ATTRIBUTES="service.name=<name of your osbdet instance>"
+```
+
+*Note:* restart the service once you add this line by executing the `sudo service otelcol-contrib restart` command.
+
+You're now ready to add this processor to consider the environment variable and enrich your telemetry data:
+
+```
+processors:
+  resourcedetection/env:
+    detectors: [env]
+    timeout: 2s
+    override: false
 ```
 
 ## Exporting telemetry data
