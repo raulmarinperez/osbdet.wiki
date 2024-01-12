@@ -228,6 +228,7 @@ This section include some example of configuration files ready to be reused; the
 
 ## Metrics to Grafana Cloud configuration
 
+```
 extensions:
   basicauth/metrics:
     client_auth:
@@ -268,3 +269,4 @@ service:
       receivers: [hostmetrics]
       processors: [batch,resourcedetection/env]
       exporters: [prometheusremotewrite]
+```
