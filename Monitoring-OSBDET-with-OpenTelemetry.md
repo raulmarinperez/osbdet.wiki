@@ -155,7 +155,116 @@ processors:
 
 ## Exporting telemetry data
 
-### Grafana Cloud
+Sending telemetry data to backends is configured under the root section `exporters`:
+
+```
+exporters:
+  ...
+```
+
+### Grafana Cloud Metrics
 
 **Important:** Before you can export telemetry data to Grafana Cloud, you need to create a [Grafana Cloud Access Policy](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/) with the right scope (ex. type of telemetry to ingest, type of access, ...) and then a [token](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/#tokens) to use inside the configuration file.
 
+The Prometheus Remote Write Exporter sends OpenTelemetry metrics to Prometheus [remote write compatible backends](https://prometheus.io/docs/operating/integrations/) such as Cortex, Mimir and Thanos.
+
+The following configuration will send generated metrics to Grafana Cloud Metrics using the authentication configuration provided in the authenticator extension already introduced:
+
+```
+exporters:
+  prometheusremotewrite:
+    endpoint: <GRAFANA_CLOUD_METRICS_BACKEND_URL>
+    auth:
+      authenticator: basicauth/metrics
+```
+
+## Service configuration
+
+The root section `service` stitches everything together and configure how the own telemetry data of the collector is generated which, in our case, will be disabled as we're not interested in it:
+
+```
+service:
+  ...
+```
+
+### Collector telemetry data
+
+It's configured under the `telemetry` subsection. Generated metrics are exposed in the 8888 HTTP end point which is in conflict with Jupyter Notebook running on the same port. As we won't use collector's telemetry data we'll disable it as follows:
+
+```
+service:
+  telemetry:
+    metrics:
+      level: none
+```
+
+### Extensions to consider
+
+The subsection `extension` identifies the extension, previously configured, that will used by the service:
+
+```
+service:
+  extensions: [basicauth/metrics]
+```
+
+### Pipelines for each telemetry data type
+
+The subsection `pipelines` will have one subsection per each type of telemetry data which is sent to the backends. For instance, the subsection `metrics` under `pipelines` will be used to deal with telemetry data of type *metrics*.
+
+*Receivers*, *processors* and *exporters* for each section related to the different telemetry data type have to be specified. Host metrics ingestion into Grafana Cloud Metrics would be configured as follows:
+
+```
+service:
+  pipelines:
+    metrics:
+      receivers: [hostmetrics]
+      processors: [batch,resourcedetection/env]
+      exporters: [prometheusremotewrite]
+```
+
+# Configuration files examples
+
+This section include some example of configuration files ready to be reused; the different configuration rely on the previous sections and reuse what it's been already introduced for specific scenarios.
+
+## Metrics to Grafana Cloud configuration
+
+extensions:
+  basicauth/metrics:
+    client_auth:
+      username: "<METRICS_USER_ID>"
+      password: "<GRAFANA_CLOUD_POLICY_TOKEN>"
+
+receivers:
+  hostmetrics:
+    collection_interval: 1m
+    scrapers:
+      cpu:
+      memory:
+      disk:
+      filesystem:
+
+processors:
+  resourcedetection/env:
+    detectors: [env]
+    timeout: 2s
+    override: false
+  batch:
+
+exporters:
+  prometheusremotewrite:
+    endpoint: <GRAFANA_CLOUD_METRICS_BACKEND_URL>
+    auth:
+      authenticator: basicauth/metrics
+
+service:
+  telemetry:
+    metrics:
+      level: none
+
+  extensions: [basicauth/metrics]
+
+  pipelines:
+    metrics:
+      receivers: [hostmetrics]
+      processors: [batch,resourcedetection/env]
+      exporters: [prometheusremotewrite]
