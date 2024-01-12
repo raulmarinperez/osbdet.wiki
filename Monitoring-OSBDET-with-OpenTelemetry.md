@@ -53,7 +53,7 @@ Jan 12 14:49:33 osbdet systemd[1]: otelcol-contrib.service: Deactivated successf
 
 # OpenTelemetry Collector configuration file
 
-The default and main configuration file is located at `/etc/otelcol-contrib/config.yaml`. In the next sections, you'll find different configurations that you might want to consider for you own OSBDET deployment.
+The default and main configuration file is located at `/etc/otelcol-contrib/config.yaml`. In the next sections you'll find different configurations that you might want to consider for you own OSBDET deployment.
 
 It's highly suggested to:
 
