@@ -2,7 +2,7 @@
 
 OSBDET v24r1+ adds the [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) as part of the out of the box content, although it's not configured nor enabled.
 
-This page shows how to enable the `systemd` service in a vanilla OSBDET installation additionally to different configurations to monitor OSBDET from different perspectives.
+This page shows how to enable the `systemd` service in a vanilla OSBDET installation, and some configurations to monitor OSBDET from different perspectives.
 
 # Enabling OTEL collector's systemd service
 
