@@ -111,6 +111,7 @@ receivers:
       memory:
       disk:
       filesystem:
+      process
 ```
 ## Processing telemetry data
 
