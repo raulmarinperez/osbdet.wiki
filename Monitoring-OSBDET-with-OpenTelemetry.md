@@ -241,9 +241,24 @@ receivers:
     collection_interval: 1m
     scrapers:
       cpu:
+        metrics:
+          system.cpu.utilization:
+            enabled: true
       memory:
+        metrics:
+          system.memory.usage:
+            enabled: false
+          system.linux.memory.available:
+            enabled: true
+          system.memory.utilization:
+            enabled: true
+      load:
       disk:
       filesystem:
+        metrics:
+          system.filesystem.utilization:
+            enabled: true
+      process:
 
 processors:
   resourcedetection/env:
